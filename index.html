@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>NBA – Copiar Textos por Time</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+:root{
+  --nba-blue:#1d428a;
+  --nba-red:#c8102e;
+  --east:#2563eb;
+  --west:#dc2626;
+  --bg:#f4f6f8;
+}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);}
+header{background:linear-gradient(90deg,var(--nba-blue),var(--nba-red));color:white;padding:20px;text-align:center;font-size:22px;font-weight:bold;}
+.section{padding:20px;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:15px;}
+.card{background:white;border-radius:12px;padding:15px;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.1);transition:.2s;display:flex;align-items:center;gap:12px;}
+.card:hover{transform:scale(1.03);}
+.card img{width:42px;height:42px;}
+.east{border-left:6px solid var(--east);}
+.west{border-left:6px solid var(--west);}
+.toast{position:fixed;bottom:20px;right:20px;background:#111;color:white;padding:12px 18px;border-radius:8px;opacity:0;transition:.3s;}
+.toast.show{opacity:1;}
+</style>
+</head>
+<body>
+
+<header>🏀 NBA – Clique no Time para Copiar o Texto</header>
+
+<div class="section"><h2 style="color:var(--east)">Conferência Leste</h2><div class="grid">
+<div class="card east" onclick="copiar(ATL)"><img src="https://a.espncdn.com/i/teamlogos/nba/500/atl.png"><strong>Atlanta Hawks</strong></div>
+<div class="card east" onclick="copiar(BOS)"><img src="https://a.espncdn.com/i/teamlogos/nba/500/bos.png"><strong>Boston Celtics</strong></div>
+<div class="card east" onclick="copiar(BKN)"><img src="https://a.espncdn.com/i/teamlogos/nba/500/bkn.png"><strong>Brooklyn Nets</strong></div>
+<div class="card east" onclick="copiar(CHA)"><img src="https://a.espncdn.com/i/teamlogos/nba/500/cha.png"><strong>Charlotte Hornets</strong></div>
+<div class="card east" onclick="copiar(CHI)"><img src="https://a.espncdn.com/i/teamlogos/nba/500/chi.png"><strong>Chicago Bulls</strong></div>
+<div class="card east" onclick="copiar(CLE)"><img src="https://a.espncdn.com/i/teamlogos/nba/500/cle.png"><strong>Cleveland Cavaliers</strong></div>
+<div class="card east" onclick="copiar(DET)"><img src="https://a.espncdn.com/i/teamlogos/nba/500/det.png"><strong>Detroit Pistons</strong></div>
+<div class="card east" onclick="copiar(MIA)"><img src="https://a.espncdn.com/i/teamlogos/nba/500/mia.png"><strong>Miami Heat</strong></div>
+<div class="card east" onclick="copiar(MIL)"><img src="https://a.espncdn.com/i/teamlogos/nba/500/mil.png"><strong>Milwaukee Bucks</strong></div>
+<div class="card east" onclick="copiar(NYK)"><img src="https://a.espncdn.com/i/teamlogos/nba/500/nyk.png"><strong>New York Knicks</strong></div>
+<div class="card east" onclick="copiar(ORL)"><img src="https://a.espncdn.com/i/teamlogos/nba/500/orl.png"><strong>Orlando Magic</strong></div>
+<div class="card east" onclick="copiar(PHI)"><img src="https://a.espncdn.com/i/teamlogos/nba/500/phi.png"><strong>Philadelphia 76ers</strong></div>
+<div class="card east" onclick="copiar(TOR)"><img src="https://a.espncdn.com/i/teamlogos/nba/500/tor.png"><strong>Toronto Raptors</strong></div>
+<div class="card east" onclick="copiar(WAS)"><img src="https://a.espncdn.com/i/teamlogos/nba/500/wsh.png"><strong>Washington Wizards</strong></div>
+</div></div>
+
+<div class="section"><h2 style="color:var(--west)">Conferência Oeste</h2><div class="grid">
+<div class="card west" onclick="copiar(DAL)"><img src="https://a.espncdn.com/i/teamlogos/nba/500/dal.png"><strong>Dallas Mavericks</strong></div>
+<div class="card west" onclick="copiar(DEN)"><img src="https://a.espncdn.com/i/teamlogos/nba/500/den.png"><strong>Denver Nuggets</strong></div>
+<div class="card west" onclick="copiar(GSW)"><img src="https://a.espncdn.com/i/teamlogos/nba/500/gs.png"><strong>Golden State Warriors</strong></div>
+<div class="card west" onclick="copiar(HOU)"><img src="https://a.espncdn.com/i/teamlogos/nba/500/hou.png"><strong>Houston Rockets</strong></div>
+<div class="card west" onclick="copiar(IND)"><img src="https://a.espncdn.com/i/teamlogos/nba/500/ind.png"><strong>Indiana Pacers</strong></div>
+<div class="card west" onclick="copiar(LAC)"><img src="https://a.espncdn.com/i/teamlogos/nba/500/lac.png"><strong>LA Clippers</strong></div>
+<div class="card west" onclick="copiar(LAL)"><img src="https://a.espncdn.com/i/teamlogos/nba/500/lal.png"><strong>Los Angeles Lakers</strong></div>
+<div class="card west" onclick="copiar(MEM)"><img src="https://a.espncdn.com/i/teamlogos/nba/500/mem.png"><strong>Memphis Grizzlies</strong></div>
+<div class="card west" onclick="copiar(MIN)"><img src="https://a.espncdn.com/i/teamlogos/nba/500/min.png"><strong>Minnesota Timberwolves</strong></div>
+<div class="card west" onclick="copiar(NOP)"><img src="https://a.espncdn.com/i/teamlogos/nba/500/no.png"><strong>New Orleans Pelicans</strong></div>
+<div class="card west" onclick="copiar(OKC)"><img src="https://a.espncdn.com/i/teamlogos/nba/500/okc.png"><strong>Oklahoma City Thunder</strong></div>
+<div class="card west" onclick="copiar(PHX)"><img src="https://a.espncdn.com/i/teamlogos/nba/500/phx.png"><strong>Phoenix Suns</strong></div>
+<div class="card west" onclick="copiar(POR)"><img src="https://a.espncdn.com/i/teamlogos/nba/500/por.png"><strong>Portland Trail Blazers</strong></div>
+<div class="card west" onclick="copiar(SAC)"><img src="https://a.espncdn.com/i/teamlogos/nba/500/sac.png"><strong>Sacramento Kings</strong></div>
+<div class="card west" onclick="copiar(SAS)"><img src="https://a.espncdn.com/i/teamlogos/nba/500/sas.png"><strong>San Antonio Spurs</strong></div>
+<div class="card west" onclick="copiar(UTA)"><img src="https://a.espncdn.com/i/teamlogos/nba/500/utah.png"><strong>Utah Jazz</strong></div>
+</div></div>
+
+<div id="toast" class="toast">Texto copiado ✔</div>
+
+<script>
+function copiar(texto){
+ navigator.clipboard.writeText(texto);
+ let t=document.getElementById("toast");
+ t.classList.add("show");
+ setTimeout(()=>t.classList.remove("show"),1500);
+}
+const ATL=`Atlanta Hawks
+Por favor, me diga considerando os últimos 10 jogos dos jogadores abaixo do Atlanta Hawks
+Os pontos (pts) feitos, os rebotes (reb) feitos e as assistências (ast) feitas.
+Jalen Johnson
+Trae Young
+Kristaps Porziņģis
+Dyson Daniels
+Onyeka Okongwu
+Nickeil Alexander-Walker
+Zaccharie Risacher`;
+const BOS=`Boston Celtics
+Jayson Tatum
+Jaylen Brown
+Derrick White
+Neemias Queta
+Payton Pritchard
+Anfernee Simons
+Sam Hauser
+Josh Minott`;
+const BKN=`Brooklyn Nets
+Nic Claxton
+Ziaire Williams
+Cam Thomas
+Day'Ron Sharpe
+Michael Porter Jr.
+Terance Mann
+Jalen Williams
+Noah Clowney`;
+const CHA=`Charlotte Hornets
+LaMelo Ball
+Brandon Miller
+Moussa Diabaté
+Miles Bridges
+Kon Knueppel
+Collin Sexton
+Tre Mann`;
+const CHI=`Chicago Bulls
+Josh Giddey
+Nikola Vučević
+Coby White
+Matas Buzelis
+Tre Jones
+Ayo Dosunmu
+Zach Collins`;
+const CLE=`Cleveland Cavaliers
+Donovan Mitchell
+Darius Garland
+Evan Mobley
+Jarrett Allen
+De'Andre Hunter
+Lonzo Ball
+Max Strus
+Dean Wade
+Sam Merrill`;
+const DET=`Detroit Pistons
+Jalen Duren
+Cade Cunningham
+Tobias Harris
+Ausar Thompson
+Duncan Robinson
+Jaden Ivey`;
+const MIA=`Miami Heat
+Tyler Herro
+Norman Powell
+Davion Mitchell
+Kel'el Ware
+Bam Adebayo
+Andrew Wiggins
+Jaime Jaquez Jr.`;
+const MIL=`Milwaukee Bucks
+Kevin Porter Jr.
+Myles Turner
+Ryan Rollins
+Bobby Portis
+Cole Anthony
+Kyle Kuzma
+A.J. Green
+Taurean Prince
+Gary Trent Jr.
+Jericho Sims`;
+const NYK=`New York Knicks
+Jalen Brunson
+Josh Hart
+Mikal Bridges
+OG Anunoby
+Karl-Anthony Towns
+Jordan Clarkson
+Mitchell Robinson
+Miles McBride`;
+const ORL=`Orlando Magic
+Paolo Banchero
+Franz Wagner
+Desmond Bane
+Jalen Suggs
+Wendell Carter Jr.
+Anthony Black
+Tristan da Silva
+Goga Bitadze`;
+const PHI=`Philadelphia 76ers
+Tyrese Maxey
+Joel Embiid
+Quentin Grimes
+Kelly Oubre Jr.
+V. J. Edgecombe
+Paul George
+Trendon Watford`;
+const TOR=`Toronto Raptors
+Scottie Barnes
+RJ Barrett
+Brandon Ingram
+Immanuel Quickley
+Ja'Kobe Walter
+Ochai Agbaji
+Gradey Dick`;
+const WAS=`Washington Wizards
+Alex Sarr
+C. J. McCollum
+Kyshawn George
+Justin Champagnie
+Khris Middleton
+Corey Kispert
+Bilal Coulibaly`;
+const DAL=`Dallas Mavericks
+Kyrie Irving
+P. J. Washington
+Cooper Flagg
+Anthony Davis
+Daniel Gafford
+Klay Thompson
+Naji Marshall
+Dereck Lively II`;
+const DEN=`Denver Nuggets
+Nikola Jokic
+Jamal Murray
+Peyton Watson
+Cameron Johnson
+Aaron Gordon
+Christian Braun
+Tim Hardaway Jr.
+Jonas Valančiūnas`;
+const GSW=`Golden State Warriors
+Stephen Curry
+Jimmy Butler
+Draymond Green
+Jonathan Kuminga
+Brandin Podziemski
+Al Horford
+Buddy Hield`;
+const HOU=`Houston Rockets
+Kevin Durant
+Alperen Şengün
+Amen Thompson
+Steven Adams
+Fred VanVleet
+Jabari Smith Jr.
+Aaron Holiday`;
+const IND=`Indiana Pacers
+Pascal Siakam
+Tyrese Haliburton
+Bennedict Mathurin
+Andrew Nembhard
+Isaiah Jackson
+Aaron Nesmith
+Jarace Walker
+T. J. McConnell`;
+const LAC=`Los Angeles Clippers
+James Harden
+Kawhi Leonard
+Ivica Zubac
+John Collins
+Derrick Jones Jr.
+Bradley Beal
+Bogdan Bogdanović
+Brook Lopez`;
+const LAL=`Los Angeles Lakers
+LeBron James
+Luka Dončić
+Austin Reaves
+Deandre Ayton
+Rui Hachimura
+Gabe Vincent
+Jake LaRavia
+Marcus Smart
+Jaxson Hayes`;
+const MEM=`Memphis Grizzlies
+Ja Morant
+Jaren Jackson Jr.
+Vince Williams Jr.
+Zach Edey
+Santi Aldama
+Cam Spencer
+Jaylen Wells
+Cedric Coward`;
+const MIN=`Minnesota Timberwolves
+Anthony Edwards
+Julius Randle
+Donte DiVincenzo
+Rudy Gobert
+Jaden McDaniels
+Naz Reid
+Mike Conley Jr.`;
+const NOP=`New Orleans Pelicans
+Trey Murphy III
+Zion Williamson
+Derik Queen
+Saddiq Bey
+Jeremiah Fears
+Dejounte Murray
+Jose Alvarado`;
+const OKC=`Oklahoma City Thunder
+Shai Gilgeous-Alexander
+Chet Holmgren
+Jalen Williams
+Isaiah Hartenstein
+Ajay Mitchell
+Aaron Wiggins
+Luguentz Dort
+Alex Caruso
+Isaiah Joe`;
+const PHX=`Phoenix Suns
+Devin Booker
+Dillon Brooks
+Collin Gillespie
+Jalen Green
+Royce O'Neale
+Mark Williams
+Grayson Allen`;
+const POR=`Portland Trail Blazers
+Deni Avdija
+Shaedon Sharpe
+Donovan Clingan
+Jerami Grant
+Damian Lillard
+Toumani Camara
+Scoot Henderson`;
+const SAC=`Sacramento Kings
+DeMar DeRozan
+Zach LaVine
+Domantas Sabonis
+Keegan Murray
+Malik Monk
+Russell Westbrook
+Dennis Schröder`;
+const SAS=`San Antonio Spurs
+Victor Wembanyama
+Stephon Castle
+De'Aaron Fox
+Harrison Barnes
+Keldon Johnson
+Devin Vassell
+Dylan Harper
+Jeremy Sochan`;
+const UTA=`Utah Jazz
+Lauri Markkanen
+Jusuf Nurkić
+Keyonte George
+Walker Kessler
+Kyle Filipowski
+Isaiah Collier
+Ace Bailey
+Georges Niang`;
+</script>
+
+</body>
+</html>
